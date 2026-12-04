@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>R. Abirami · Data Analyst Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f2b84b;--kum:#e0566f;--ink:#fbf1de;--mute:#cfc0d8;--line:rgba(242,184,75,.28);
+--serif:"Cormorant Garamond",Georgia,serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#120a24;color:var(--ink);font:400 1.03rem/1.65 var(--sans)}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#bar{position:fixed;z-index:9;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--kum))}
+nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:calc(1rem + env(safe-area-inset-top,0px)) 5vw 0}
+nav b{font:700 1.3rem var(--serif);letter-spacing:.05em;color:var(--gold)}
+nav div{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.9rem}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--gold)}
+#hero{position:relative;height:100svh;min-height:540px;overflow:hidden;background:#1d1245;cursor:crosshair;touch-action:manipulation}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;z-index:2;left:0;right:0;bottom:calc(6vh + env(safe-area-inset-bottom,0px));text-align:center;pointer-events:none;padding:0 6vw;text-shadow:0 2px 18px rgba(10,5,30,.85)}
+.cap h1{margin:0;font:600 clamp(1.15rem,2.6vw,1.7rem)/1.3 var(--serif);letter-spacing:.04em}
+.cap p{margin:.5rem 0 0;font-size:.85rem;opacity:.75}
+.kolam{height:18px;background:radial-gradient(circle,var(--gold) 2px,transparent 2.6px) 0 0/18px 18px,radial-gradient(circle,var(--kum) 1.5px,transparent 2px) 9px 9px/18px 18px;opacity:.7}
+.s{position:relative;overflow:hidden;padding:clamp(4rem,10vw,7rem) 5vw;min-height:80svh;display:flex;align-items:center}
+.in{position:relative;z-index:1;width:100%;max-width:1100px;margin:0 auto}
+.gp{position:absolute;right:-3%;bottom:-2%;width:min(42vw,440px);aspect-ratio:1/1.15;background:linear-gradient(var(--gold),transparent 90%);opacity:.1;clip-path:polygon(46% 0,54% 0,54% 6%,60% 6%,60% 16%,66% 16%,66% 28%,72% 28%,72% 42%,80% 42%,80% 58%,88% 58%,88% 78%,100% 78%,100% 100%,0 100%,0 78%,12% 78%,12% 58%,20% 58%,20% 42%,28% 42%,28% 28%,34% 28%,34% 16%,40% 16%,40% 6%,46% 6%)}
+.l .gp{right:auto;left:-3%}
+.num{font:700 clamp(4rem,11vw,8rem)/.9 var(--serif);color:transparent;-webkit-text-stroke:1px var(--gold);opacity:.55;display:block}
+h2{font:700 clamp(2.2rem,5.4vw,3.6rem)/1.05 var(--serif);margin:.1em 0 1.2rem}
+h2 em{color:var(--gold);font-style:italic}
+.lead{font:500 clamp(1.3rem,2.7vw,1.85rem)/1.45 var(--serif);margin:0 0 1rem}
+.mute{color:var(--mute)}
+.rv{transition:opacity .8s,transform .8s}
+html.js .rv{opacity:0;transform:translateY(26px)}html.js .rv.on{opacity:1;transform:none}
+.g2{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:20px 4px 20px 4px;padding:1.2rem}
+.stat b{display:block;font:700 2.4rem/1 var(--serif);color:var(--gold)}.stat span{font-size:.85rem;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chips span{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:99px;padding:.1rem .8rem;font-size:.88rem;transition:.25s}
+.chips span:hover{background:var(--gold);color:#2a1408;transform:translateY(-2px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1.2rem}
+.card{position:relative;background:rgba(255,255,255,.055);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:22px 4px 22px 4px;padding:1.5rem;transition:.3s}
+.card:hover{transform:translateY(-6px);background:rgba(255,255,255,.09);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.card:nth-child(even){border-top-color:var(--kum);border-radius:4px 22px 4px 22px}
+.card h3{margin:0 0 .6rem;font:700 1.4rem/1.2 var(--serif)}
+.card h3 small{display:block;font:600 .78rem var(--sans);letter-spacing:.14em;color:var(--gold);margin-bottom:.3rem}
+.card ul,.job ul{margin:.7rem 0 0;padding-left:1.1rem}li{margin:.3rem 0}
+.met{display:inline-block;margin:.2rem 0 .5rem;background:linear-gradient(90deg,var(--gold),var(--kum));color:#2a0f10;font-weight:600;padding:.1rem .8rem;border-radius:99px;font-size:.9rem}
+.job{border-left:3px solid var(--gold);padding:.3rem 0 .3rem 1.6rem;position:relative;max-width:46rem}
+.job::before{content:"";position:absolute;left:-9px;top:.5rem;width:15px;height:15px;border-radius:50%;background:var(--kum);box-shadow:0 0 0 4px rgba(224,86,111,.3)}
+.job h3{margin:0;font:700 clamp(1.7rem,3.4vw,2.3rem) var(--serif)}.job small{color:var(--gold)}
+.ct a{display:flex;justify-content:space-between;gap:1rem;font:600 clamp(1.2rem,3.2vw,2rem) var(--serif);padding:.7rem 0;border-top:1px solid rgba(42,20,8,.35);text-decoration:none;overflow-wrap:anywhere;transition:.25s}
+.ct a:hover{padding-left:.8rem}.ct a::after{content:"→"}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:1.6rem 5vw calc(1.6rem + env(safe-area-inset-bottom,0px));background:#0b0618}
+@media(max-width:760px){.g2{grid-template-columns:1fr;gap:2rem}nav div{gap:.8rem;font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){.rv{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header id="hero">
+<canvas id="c" aria-hidden="true"></canvas>
+<nav><b>R. Abirami</b><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+<div class="cap"><h1>Data analyst. Cybersecurity graduate.</h1><p>Move over the Potramarai tank. Click to float a diya; click again for pigeons round the gopuram.</p></div>
+</header>
+<div class="kolam"></div>
+<main>
+<section id="about" class="s" style="background:linear-gradient(160deg,#1d1245,#3a1a5c)"><i class="gp"></i><div class="in g2">
+<div class="rv"><span class="num">01</span><h2>Hello, I’m <em>Abirami</em>.</h2>
+<p class="lead">I turn raw data into insights people can act on.</p>
+<p class="mute">I have a B.Tech in Computer Science with a Cybersecurity specialisation. I work in Python, SQL, Excel and Power BI, and I’m looking for an entry-level Data Analyst role where I can contribute and keep learning.</p></div>
+<div class="stats rv"><div class="stat"><b>8.04</b><span>CGPA out of 10</span></div><div class="stat"><b>6</b><span>projects built</span></div><div class="stat"><b>3</b><span>months as a data analyst intern</span></div><div class="stat"><b>0.8439</b><span>ROC-AUC on churn model</span></div></div></div></section>
+<div class="kolam"></div>
+
+<section id="skills" class="s l" style="background:linear-gradient(200deg,#3a0f2e,#6a1b3a)"><i class="gp"></i><div class="in rv"><span class="num">02</span><h2>Skills I <em>work with</em></h2>
+<div class="grid">
+<div class="card"><h3><small>ANALYSIS</small>Python &amp; statistics</h3><div class="chips"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Statistical analysis</span><span>EDA</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div>
+<div class="card"><h3><small>DATABASES</small>Query &amp; design</h3><div class="chips"><span>SQL</span><span>PostgreSQL</span><span>MySQL</span><span>SQLAlchemy</span><span>Database design</span><span>Data querying</span></div></div>
+<div class="card"><h3><small>VISUALISATION</small>Dashboards &amp; reports</h3><div class="chips"><span>Power BI</span><span>Excel pivots, slicers, charts</span><span>Metabase</span><span>Streamlit</span><span>Plotly</span><span>Grafana</span></div></div>
+<div class="card"><h3><small>MACHINE LEARNING</small>Models &amp; explanation</h3><div class="chips"><span>Scikit-learn</span><span>XGBoost</span><span>Random Forest</span><span>SHAP</span></div></div>
+<div class="card"><h3><small>TOOLS</small>Backend &amp; workflow</h3><div class="chips"><span>FastAPI</span><span>REST APIs</span><span>Git &amp; GitHub</span><span>Kafka</span><span>Prometheus</span><span>Postman</span><span>Manual testing</span><span>Root-cause analysis</span><span>Agile</span></div></div>
+</div></div></section>
+<div class="kolam"></div>
+
+<section id="experience" class="s" style="background:linear-gradient(160deg,#0d2b33,#14444a)"><i class="gp"></i><div class="in rv"><span class="num">03</span><h2>Where I <em>practised</em></h2>
+<div class="job"><h3>Data Analyst Intern</h3><small>Zaalima Technologies · 3 months</small>
+<ul><li>Cleaned and preprocessed datasets so they were ready for analysis.</li><li>Built dashboards that made findings easy to communicate.</li><li>Applied machine-learning ideas in a customer churn analysis and a real-time financial fraud detection pipeline.</li></ul></div></div></section>
+<div class="kolam"></div>
+
+<section id="projects" class="s l" style="background:linear-gradient(200deg,#4a1d0c,#7a3410)"><i class="gp"></i><div class="in"><div class="rv"><span class="num">04</span><h2>Things I’ve <em>built</em></h2></div>
+<div class="grid">
+<article class="card rv"><h3><small>PROJECT 01</small>Customer churn &amp; lifetime value engine</h3><span class="met">ROC-AUC 0.8439</span><div class="chips"><span>Python</span><span>PostgreSQL</span><span>XGBoost</span><span>SHAP</span><span>FastAPI</span><span>Metabase</span></div><ul><li>SHAP explains the churn drivers for each customer.</li><li>Customers are grouped into low, medium and high risk, with lifetime value and revenue loss estimated.</li><li>Predictions are served by a FastAPI REST API and reported in Metabase.</li></ul></article>
+<article class="card rv"><h3><small>PROJECT 02</small>Real-time financial fraud detection</h3><div class="chips"><span>Kafka</span><span>Scikit-learn</span><span>Streamlit</span><span>Prometheus</span><span>Grafana</span></div><ul><li>A streaming pipeline scores each transaction as it arrives, using a Random Forest trained on PaySim.</li><li>A Streamlit dashboard monitors it, with transaction, alert, error and latency metrics in Grafana.</li></ul></article>
+<article class="card rv"><h3><small>PROJECT 03</small>HR analytics &amp; attrition dashboard</h3><div class="chips"><span>Power BI</span><span>SQL</span><span>Python</span><span>Excel</span></div><ul><li>Cleaned employee data with Power Query, SQL and Python.</li><li>Analysed attrition by department, age group, salary band, role and tenure, with DAX measures, KPI cards and slicers.</li><li>Gave data-based recommendations for retention.</li></ul></article>
+<article class="card rv"><h3><small>PROJECT 04</small>Amazon sales analysis dashboard</h3><div class="chips"><span>Microsoft Excel</span></div><ul><li>An interactive Excel dashboard for sales performance.</li><li>Key metrics and trends shown through charts and summaries.</li></ul></article>
+<article class="card rv"><h3><small>PROJECT 05</small>Legal AI summarisation chatbot</h3><div class="chips"><span>Python</span><span>Hugging Face</span><span>LLMs</span><span>NLP</span></div><ul><li>Enter a law or section number and get the matching provision from a legal dataset.</li><li>LLM summarisation turns long provisions into short, plain explanations.</li></ul></article>
+<article class="card rv"><h3><small>PROJECT 06</small>Phishing URL detection tool</h3><span class="met">~92% accuracy</span><div class="chips"><span>Python</span><span>Scikit-learn</span></div><ul><li>A command-line tool that combines pattern matching with a machine-learning model to classify phishing URLs.</li></ul></article>
+</div></div></section>
+<div class="kolam"></div>
+
+<section id="education" class="s" style="background:linear-gradient(160deg,#2a1450,#4b2470)"><i class="gp"></i><div class="in rv"><span class="num">05</span><h2>Where I <em>learned</em></h2>
+<div class="grid">
+<div class="card"><h3><small>2022–2026</small>B.Tech, Computer Science (Cybersecurity)</h3><p class="mute">Kalasalingam Academy of Research and Education</p><span class="met">CGPA 8.04/10</span></div>
+<div class="card"><h3><small>2021–2022</small>Higher Secondary, Class XII</h3><p class="mute">Velammal Matriculation Higher Secondary School, Madurai</p><span class="met">77% (464/600)</span></div>
+</div><h3 style="font:700 1.5rem var(--serif);margin:2rem 0 .8rem;color:var(--gold)">Certifications</h3>
+<div class="chips"><span>Cisco Network Defense · Cisco Networking Academy</span><span>Soft Skills · NPTEL</span><span>Soft Skills Development · NPTEL</span></div></div></section>
+<div class="kolam"></div>
+
+<section id="contact" class="s ct" style="background:linear-gradient(180deg,#f2b84b,#e0566f);color:#2a0f10"><div class="in rv"><span class="num" style="-webkit-text-stroke-color:#2a0f10">06</span><h2>Let’s <em style="color:#4a1020">talk</em></h2>
+<a href="mailto:abirami.jeevajoth@gmail.com">abirami.jeevajoth@gmail.com</a>
+<a href="tel:+919791765147">+91 97917 65147</a>
+<a href="https://linkedin.com/in/abi-rami-04b862268">linkedin.com/in/abi-rami-04b862268</a>
+<a href="https://github.com/Abirami041104">github.com/Abirami041104</a></div></section>
+</main>
+<footer>R. Abirami · Chennai, Tamil Nadu, India</footer>
+
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var hero=document.getElementById('hero'),cv=document.getElementById('c'),X=cv.getContext('2d');
+var S=document.createElement('canvas'),s=S.getContext('2d');
+var W,H,hz,d,fs,T=0,last=performance.now(),clicks=0;
+var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var rip=[],dy=[],pg=[],pet=[],stars=[];
+for(var i=0;i<60;i++)stars.push([Math.random(),Math.random()*.7,Math.random()*1.2+.3,Math.random()*6]);
+function size(){d=Math.min(devicePixelRatio||1,1.5);W=hero.clientWidth;H=hero.clientHeight;cv.width=S.width=Math.round(W*d);cv.height=S.height=Math.round(H*d);hz=H*.64;fs=Math.min(W*.15,H*.26,190);}
+size();addEventListener('resize',size);
+function mkPet(top){var w=Math.random()<.75;return{x:Math.random()*W,y:top?-10:Math.random()*H*.6,v:18+Math.random()*26,ph:Math.random()*6,r:3+Math.random()*3,c:w?'rgba(255,247,232,.93)':'rgba(242,184,75,.9)',ty:hz+20+Math.random()*(H-hz-40)}}
+for(i=0;i<(W<600?18:38);i++)pet.push(mkPet(false));
+function ease(k){return 1-Math.pow(1-k,3)}
+function gop(x,b,h,w){var n=7,th=h*.62/n,y=b-h*.2;s.fillStyle='#140822';s.fillRect(x-w*.5,y,w,h*.2);
+for(var i=0;i<n;i++){var tw=w*(1-i*.105);s.fillStyle='#140822';s.fillRect(x-tw/2,y-th,tw,th);s.fillRect(x-tw/2-2,y-th,tw+4,2);
+s.fillStyle='rgba(255,205,120,'+(.55+.3*Math.sin(T*3+i+x))+')';s.fillRect(x-tw*.2,y-th*.75,2.5,th*.5);s.fillRect(x+tw*.2-2.5,y-th*.75,2.5,th*.5);y-=th}
+var t2=w*(1-6*.105);s.fillStyle='#140822';s.beginPath();s.ellipse(x,y,t2*.62,h*.07,0,Math.PI,2*Math.PI);s.fill();
+for(var k=-1;k<2;k++){s.fillRect(x+k*t2*.3-1,y-h*.07-6,2,6);s.beginPath();s.arc(x+k*t2*.3,y-h*.07-7,2,0,7);s.fill()}}
+function frame(now){
+var dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
+s.setTransform(d,0,0,d,0,0);
+var g=s.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#1d1245');g.addColorStop(.45,'#5b2370');g.addColorStop(.78,'#c8456a');g.addColorStop(1,'#ffa14d');
+s.fillStyle=g;s.fillRect(0,0,W,hz);
+s.save();s.beginPath();s.rect(0,0,W,hz);s.clip();
+for(var i=0;i<stars.length;i++){var st=stars[i];s.fillStyle='rgba(255,240,220,'+(.25+.35*Math.sin(T*1.5+st[3]))*(1-st[1]*1.2)+')';s.fillRect(st[0]*W,st[1]*hz,st[2],st[2])}
+var cx=W/2,sy=hz-fs*1.2+Math.max(0,1-T/3)*fs*.5;
+var sg=s.createRadialGradient(cx,sy,fs*.3,cx,sy,fs*2.6);sg.addColorStop(0,'rgba(255,190,110,.55)');sg.addColorStop(1,'rgba(255,150,100,0)');
+s.fillStyle=sg;s.fillRect(0,0,W,hz);
+s.fillStyle='#ffc98a';s.beginPath();s.arc(cx,sy,fs*.6,0,7);s.fill();
+var r=rm?1:ease(Math.min(1,Math.max(0,(T-.3)/2.6))),by=hz+fs*.4-r*fs*1.25;
+s.font='600 '+fs+'px "Cormorant Garamond",Georgia,serif';s.textAlign='center';s.textBaseline='alphabetic';
+if('letterSpacing' in s)s.letterSpacing=(fs*.06)+'px';
+var tg=s.createLinearGradient(0,by-fs*.7,0,by);tg.addColorStop(0,'#fff0d6');tg.addColorStop(1,'#ffb25a');
+s.fillStyle=tg;s.fillText('ABIRAMI',cx+(fs*.03),by);
+s.restore();
+// Meenakshi Amman temple: prakara wall with lamps, four gopurams
+var wh=fs*.12;s.fillStyle='#140822';s.fillRect(0,hz-wh,W,wh+1);
+for(var lx=10;lx<W;lx+=26){s.fillStyle='rgba(255,196,110,'+(.6+.35*Math.sin(T*4+lx))+')';s.beginPath();s.arc(lx,hz-wh-3,1.8,0,7);s.fill()}
+gop(W*.11,hz-wh+2,fs*1.15,fs*.8);gop(W*.89,hz-wh+2,fs*1.3,fs*.9);gop(W*.28,hz-wh+2,fs*.62,fs*.45);gop(W*.72,hz-wh+2,fs*.55,fs*.4);
+for(i=pg.length-1;i>=0;i--){var p=pg[i],age=T-p.t0;if(age>p.life){pg.splice(i,1);continue}
+p.a+=p.sp*dt;var o=age>p.life-1.2?(p.life-age)/1.2:1,px=W*.11+Math.cos(p.a)*p.rx,py=hz-fs*1.1+Math.sin(p.a)*p.ry,fl=Math.sin(T*14+i)*4;
+s.strokeStyle='rgba(20,10,40,'+o+')';s.lineWidth=2;s.beginPath();s.moveTo(px-7,py-fl-1);s.lineTo(px,py);s.lineTo(px+7,py-fl-1);s.stroke()}
+// tank
+X.setTransform(d,0,0,d,0,0);
+X.drawImage(S,0,0,W*d,hz*d,0,0,W,hz);
+var wg=X.createLinearGradient(0,hz,0,H);wg.addColorStop(0,'#5a2a5e');wg.addColorStop(1,'#120a2a');X.fillStyle=wg;X.fillRect(0,hz,W,H-hz);
+for(i=rip.length-1;i>=0;i--)if(T-rip[i].t>3.4)rip.splice(i,1);
+var SEG=40,ROW=3;X.globalAlpha=.9;
+for(var y=hz;y<H;y+=ROW){var dist=y-hz,sy2=hz-dist;if(sy2<0)break;
+var wv=Math.sin(y*.09+T*1.8)*(1+dist*.012);
+for(var sx=0;sx<W;sx+=SEG){var dx=wv,mx=sx+SEG/2;
+for(var j=0;j<rip.length;j++){var q=rip[j],ag=T-q.t,dd=Math.hypot(mx-q.x,(y-q.y)*2.4),rg=dd-ag*170;
+if(rg<70&&rg>-70)dx+=Math.sin(rg*.17)*Math.exp(-ag*1.1)*12*q.a*(1-Math.abs(rg)/70)}
+X.drawImage(S,(sx+dx)*d,sy2*d,SEG*d,ROW*d,sx,y,SEG,ROW+.6)}}
+X.globalAlpha=1;
+var og=X.createLinearGradient(0,hz,0,H);og.addColorStop(0,'rgba(15,8,32,.12)');og.addColorStop(1,'rgba(15,8,32,.72)');X.fillStyle=og;X.fillRect(0,hz,W,H-hz);
+if(!rm)for(i=0;i<pet.length;i++){var e=pet[i];e.y+=e.v*dt;e.x+=Math.sin(T*.9+e.ph)*22*dt;
+if(e.y>e.ty){rip.push({x:e.x,y:e.y,t:T,a:.45});pet[i]=mkPet(true);continue}
+X.fillStyle=e.c;X.save();X.translate(e.x,e.y);X.rotate(Math.sin(T+e.ph)*1.2);X.beginPath();X.ellipse(0,0,e.r,e.r*.55,0,0,7);X.fill();X.restore()}
+for(i=dy.length-1;i>=0;i--){var D=dy[i],a2=T-D.t;if(a2>14){dy.splice(i,1);continue}
+D.x+=7*dt;var bob=Math.sin(T*2+i)*1.5,al=Math.min(1,a2*2,(14-a2)/3),fx=D.x,fy=D.y+bob;
+if(Math.random()<.02)rip.push({x:fx,y:fy+4,t:T,a:.3});
+var fg=X.createRadialGradient(fx,fy-5,0,fx,fy-5,34);fg.addColorStop(0,'rgba(255,200,110,'+.8*al+')');fg.addColorStop(1,'rgba(255,150,70,0)');
+X.fillStyle=fg;X.fillRect(fx-34,fy-40,68,68);
+X.fillStyle='rgba(176,72,32,'+al+')';X.beginPath();X.ellipse(fx,fy,11,5,0,0,Math.PI);X.fill();
+X.fillStyle='rgba(255,236,170,'+al+')';X.beginPath();X.ellipse(fx,fy-5+Math.sin(T*9+i)*.5,2.6,5.5,0,0,7);X.fill()}
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+var lm=0;
+hero.addEventListener('pointermove',function(e){var b=cv.getBoundingClientRect(),px=e.clientX-b.left,py=e.clientY-b.top;
+if(py>hz&&T-lm>.07&&rip.length<28){lm=T;rip.push({x:px,y:py,t:T,a:.7})}});
+hero.addEventListener('click',function(e){if(e.target.closest('a'))return;var b=cv.getBoundingClientRect(),px=e.clientX-b.left,py=Math.max(e.clientY-b.top,hz+30);
+clicks++;rip.push({x:px,y:py,t:T,a:1.2});
+if(clicks%3===0){for(var k=0;k<7;k++)pg.push({a:Math.random()*6.28,sp:(Math.random()<.5?-1:1)*(1+Math.random()*.8),rx:fs*.5+Math.random()*fs*.5,ry:fs*.2+Math.random()*fs*.25,t0:T,life:7})}
+else dy.push({x:px,y:py,t:T})});
+// reveal + progress
+var io=new IntersectionObserver(function(a){a.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el,k){el.style.transitionDelay=(k%3)*.08+'s';io.observe(el)});
+var bar=document.getElementById('bar');
+addEventListener('scroll',function(){var m=document.documentElement.scrollHeight-innerHeight;bar.style.width=(m>0?scrollY/m*100:0)+'%'},{passive:true});
+})();
+</script>
+</body>
+</html>
